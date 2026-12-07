@@ -22,7 +22,7 @@ androidxLifecycle       = "2.11.0"
 androidxNavigation      = "2.10.2"
 
 # --- Compose ---
-composeBom              = "2026.09.00"
+composeBom              = "2026.12.00"
 
 # --- Hilt ---
 hilt                    = "2.60.1"
