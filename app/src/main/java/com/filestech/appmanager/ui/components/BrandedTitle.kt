@@ -24,17 +24,18 @@ import com.filestech.appmanager.R
  * Brand title for `TopAppBar { title = { … } }`.
  *
  * Two-line layout:
- *   [damier 28 dp]   App Manager Tech       ← R.string.app_name, SemiBold
- *                    <screen name>          ← passed in via [screenTitle], smaller
+ *   [icon 28 dp]   App Manager Tech       ← R.string.app_name, Bold
+ *   <screen name>                         ← passed in via [screenTitle], smaller
  *
  * Used on every screen EXCEPT [com.filestech.appmanager.ui.screens.about.AboutScreen],
  * which keeps a plain title (the About page is itself dedicated to the brand
  * and printing it twice would be redundant).
  *
- * The mark is a [VectorDrawable] (`res/drawable/ic_app_logo.xml`) — rendered
- * directly at any size, zero rasterisation, no memory overhead beyond the path
- * geometry. v0.1.3 audit P-1 fix: it replaced a 500×500 PNG that was being
- * decoded to ~1 MB of RGBA bitmap purely to be drawn at 28 dp.
+ * The mark is the app's own icon (the Files Tech checkered mark until 0.5.3), as in SMS Tech and
+ * Notes Tech: `res/drawable-nodpi/ic_app_logo.png`, 168 px = 28 dp × 6, the icon set's 1024 px
+ * render reduced with Lanczos. Not the splash logo (512 px): Compose shrinks without mipmaps, and a
+ * large picture comes out jagged at 28 dp. Small enough to decode (110 KB of RGBA) where the 500 px
+ * PNG replaced in v0.1.3 (audit P-1) took about 1 MB.
  */
 @Composable
 fun BrandedTitle(screenTitle: String) {
@@ -42,10 +43,12 @@ fun BrandedTitle(screenTitle: String) {
     // screen's title below both, aligned under the logo. (v0.1.3 stacked the two texts beside it.)
     Column {
         Row(verticalAlignment = Alignment.CenterVertically) {
+            // 28 dp, as in SMS Tech and Notes Tech: the three tiles and the magnifier need it. No clip,
+            // the picture carries its own rounded corners.
             Image(
                 painter = painterResource(id = R.drawable.ic_app_logo),
                 contentDescription = null,
-                modifier = Modifier.size(22.dp),
+                modifier = Modifier.size(28.dp),
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(

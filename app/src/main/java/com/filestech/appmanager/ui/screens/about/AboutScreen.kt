@@ -132,8 +132,10 @@ private fun AboutBody(innerPadding: PaddingValues) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
+            // The app's icon, whole: the picture the splash shows (`drawable-nodpi/splash_logo`, 512 px).
+            // Not the launcher foreground, a white drawing made for the checkerboard background.
             Image(
-                painter            = painterResource(id = R.mipmap.ic_launcher_foreground),
+                painter            = painterResource(id = R.drawable.splash_logo),
                 contentDescription = stringResource(R.string.cd_app_logo),
                 modifier           = Modifier.size(96.dp),
             )
@@ -254,8 +256,11 @@ private fun AboutBody(innerPadding: PaddingValues) {
     }
 }
 
-/** The blue of the logo's checkerboard (`drawable/ic_app_logo`), for the update button. */
-private val LogoBlue = Color(0xFF0D6EFD)
+/**
+ * The blue of the icon's checkerboard (`drawable/ic_launcher_background`), for the update button just
+ * below the icon. White on it: 6.3:1.
+ */
+private val LogoBlue = Color(0xFF155ACA)
 
 // The publisher named in PRIVACY.md and TERMS.md, as in Agenda Tech's About screen.
 private const val AUTHOR_NAME = "Patrice Haltaya"
