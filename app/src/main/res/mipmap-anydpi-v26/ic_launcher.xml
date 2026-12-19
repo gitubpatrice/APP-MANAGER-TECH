@@ -1,15 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Adaptive launcher icon (API 26+).
+  Adaptive launcher icon (API 26+): three app tiles and a magnifying glass, in white, on the Files Tech
+  checkerboard (the Files Tech icon set).
 
-  background = brand colour from colors.xml.
-  foreground = brand logo bitmap wrapped in `@drawable/ic_launcher_foreground_inset`
-               (16% inset per side, v0.1.1 fix — without this padding the
-               launcher cropped the "App Manager Tech" text in the bitmap).
-  monochrome = same wrapped bitmap reused for Android 13+ themed icons.
+  background = the checkerboard, a vector (`drawable/ic_launcher_background`).
+  foreground = the white drawing, already drawn at 62 % of the 108 dp canvas, inside the 66 dp safe
+               circle: no inset around it (the former 16 % inset belonged to the old full-bleed artwork
+               and would shrink this one). The glass of the magnifier is filled with the checkerboard's
+               blue: a hole would be cut in two colours where the four squares meet.
+  monochrome = themed icon (Android 13+): only its alpha is read, so it takes the drawing with its hole.
 -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-    <background android:drawable="@color/ic_launcher_background" />
-    <foreground android:drawable="@drawable/ic_launcher_foreground_inset" />
-    <monochrome android:drawable="@drawable/ic_launcher_foreground_inset" />
+    <background android:drawable="@drawable/ic_launcher_background" />
+    <foreground android:drawable="@mipmap/ic_launcher_foreground" />
+    <monochrome android:drawable="@mipmap/ic_launcher_monochrome" />
 </adaptive-icon>
