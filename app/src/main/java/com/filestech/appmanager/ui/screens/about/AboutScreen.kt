@@ -154,7 +154,7 @@ private fun AboutBody(innerPadding: PaddingValues) {
             // the line below it says.
             Button(
                 onClick  = { openUrl(releasesUrl) },
-                colors   = ButtonDefaults.buttonColors(containerColor = LogoBlue, contentColor = Color.White),
+                colors   = ButtonDefaults.buttonColors(containerColor = FilesTechButtonBlue, contentColor = Color.White),
                 modifier = Modifier.padding(top = 16.dp),
             ) {
                 Icon(Icons.Outlined.SystemUpdateAlt, contentDescription = null, modifier = Modifier.size(18.dp))
@@ -257,10 +257,10 @@ private fun AboutBody(innerPadding: PaddingValues) {
 }
 
 /**
- * The blue of the icon's checkerboard (`drawable/ic_launcher_background`), for the update button just
- * below the icon. White on it: 6.3:1.
+ * The update button's blue, the same as in SMS Tech (`FilesTechButtonBlue`) and Notes Tech
+ * (`SemanticColors.primaryButton`), fixed in every theme (Patrice, 2026-12-19). White on it: 6.01:1.
  */
-private val LogoBlue = Color(0xFF155ACA)
+private val FilesTechButtonBlue = Color(0xFF0B60C5)
 
 // The publisher named in PRIVACY.md and TERMS.md, as in Agenda Tech's About screen.
 private const val AUTHOR_NAME = "Patrice Haltaya"
